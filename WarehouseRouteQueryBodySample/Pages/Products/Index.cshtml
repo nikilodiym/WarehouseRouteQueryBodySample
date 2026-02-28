@@ -1,0 +1,18 @@
+﻿@page
+@model WarehouseRouteQueryBodySample.Pages.Products.Index
+
+<h2>Каталог товарів</h2>
+
+<ul>
+    @foreach(var product in Model.Products)
+    {
+        <li>
+            @product.Name (@product.Price грн)
+            <a asp-page="Details" asp-route-id="@product.Id">Деталі (тільки Route)</a>
+            <a asp-page="Details" 
+               asp-route-mode="full"
+               asp-route-showReviews="true"
+               >Деталі (Route + Query)</a>
+        </li>
+    }
+</ul>

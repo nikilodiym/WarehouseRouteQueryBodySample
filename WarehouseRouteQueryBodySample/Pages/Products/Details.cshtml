@@ -1,0 +1,50 @@
+﻿@page "{id:int?}"
+@model WarehouseRouteQueryBodySample.Pages.Products.Details
+
+@* /ProductDetails/1 *@
+@*Для коментаря Ctrl + Shift + /*@
+<h2>Деталі товару</h2>
+
+<p><b>RouteValues["id"]:</b>@Request.RouteValues["id"]</p>
+<p><b>Query["mode"]:</b>@Request.Query["mode"]</p>
+<p><b>Query["showReviews"]:</b>@Request.Query["showReviews"]</p>
+<p><b>QueryString:</b>@Request.QueryString</p>
+
+
+
+@if (Model.Product != null)
+{
+    <div>
+        <h3>@Model.Product.Name</h3>
+        <p>Ціна: @Model.Product.Price грн.</p>
+
+        @if (Model.ShowReviews)
+        {
+            @*<h4>Відгуки:</h4>
+            <ul>
+                @foreach (var review in Model.Product.Reviews)
+                {
+                    <li>@review</li>
+                }
+            </ul>*@
+        }
+        else
+        {
+            <p>Товар не знайдено!</p>
+        }
+        
+    </div>
+}
+
+<hr/>
+<h2>Залишити відгук</h2>
+<form method="post">
+    <input type="hidden" name="productId" value="@Request.RouteValues["id"]">
+    <input type="text" name="reviewText" placeholder="Ваш відгук">
+    <button type="submit">Send</button>
+</form>
+
+@if (Model.BodyContent != null)
+{
+    <p><b>RequestBody:</b>@Model.BodyContent</p>
+}
